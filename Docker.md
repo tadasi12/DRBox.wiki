@@ -1,5 +1,27 @@
-共有
+■共有
 
-Docker toolbox
+docker run -v [ホストディレクトリの絶対パス]:[コンテナの絶対パス]
 
-https://camo.qiitausercontent.com/00c2ccad0e7e832ccce6a7b3387e2bbec530a2b6/68747470733a2f2f71696974612d696d6167652d73746f72652e73332e616d617a6f6e6177732e636f6d2f302f39393231352f34666661376365352d373432372d303161382d636466392d6539303431316536383933382e706e67
+●Docker toolbox
+Data Volumeと共有フォルダ機能を組み合わせてデータを保存する方法がある。
+
+【基本形】C:\Users 配下をData Volumeにする場合
+
+docker-machine (旧 boot2docker)は Windows環境であれば、
+C:\Users をVirtualBox共有フォルダとしてdockerホストの /c/Users に自動マウントしてくれる。
+
+そのため、docker-machineホスト(VMを実行しているホスト)のパスと、
+dockerホストのパスとの差異をほとんど気にせずData Volumeにすることができる。
+
+例： hoge ユーザーのユーザーディレクトリをData Volumeにする
+docker run -v /c/Users/hoge:/hoge busybox ls -la /hoge
+
+
+【応用形】C:\Users 配下以外をData Volumeにする場合
+
+1．Virtualbox shared folder 設定
+docker-machine ssh default 'sudo mkdir -p /e'
+docker-machine ssh default 'sudo mount -t vboxsf -o uid=0,gid=0 E_DRIVE /e'
+
+2．dockerホストにマウントした共有フォルダをData Volumeとして利用する
+docker run -v /e:/e busybox ls -la /e
