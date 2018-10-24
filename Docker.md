@@ -3,6 +3,7 @@
 docker run -v [ホストディレクトリの絶対パス]:[コンテナの絶対パス]
 
 ●Docker toolbox
+
 Data Volumeと共有フォルダ機能を組み合わせてデータを保存する方法がある。
 
 【基本形】C:\Users 配下をData Volumeにする場合
